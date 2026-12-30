@@ -6,7 +6,7 @@ from google.genai import types
 import os
 import dotenv
 import difflib
-from data import projects, languages, librariesAndFrameworks, tools, banner_text, commands, experience
+from data import bio, about, links, projects, languages, librariesAndFrameworks, tools, banner_text, commands, experience
 
 PORT = 1810
 HOST = "0.0.0.0"
@@ -28,22 +28,20 @@ Keep responses concise, plain text only (no markdown, no emojis), suitable for a
 
 Manan's profile (for reference):
 - Name: Manan Gandhi
-- Short bio: Manan is a 19-year-old computer engineering student at NMIMS MPSTME. He enjoys app development, backend development, cybersecurity, AI/ML, hackathons, and FOSS.
+- Bio: {bio}
+- Background: {about}
+- Experience: {experience}
 - Birthdate: 18 October 2006 (port 1810 is an easter egg)
 - Languages: {', '.join(languages)}
 - Libraries & Frameworks: {', '.join(librariesAndFrameworks)}
 - Tools: {', '.join(tools)}
-- Projects: {', '.join([p.get('projectName','<unnamed>') for p in projects])}
+- Projects: {projects}
 
 Available commands (use exactly as listed):
 {', '.join(commands.keys())}
 
 Links:
-Website - https://manan.cloud
-GitHub - https://github.com/MananGandhi1810
-LinkedIn - https://www.linkedin.com/in/manangandhi1810
-Instagram - https://instagram.com/manan.py
-Twitter/X - https://x.com/MananGandhi1810
+{links}
 """
 
 
@@ -134,7 +132,10 @@ Host: {HOST}"""
             return response.strip()
 
         case "WHOAMI":
-            return "I am Manan Gandhi, an 18 y/o engineering student, who loves to code and build software tools."
+            return bio
+
+        case "LINKS":
+            return links
 
         case "PROJECTS":
             if args:
@@ -210,6 +211,7 @@ Host: {HOST}"""
                 if cmd in commands:
                     help_texts = {
                         "WHOAMI": "Usage: WHOAMI\nDisplays information about Manan Gandhi and his background.",
+                        "LINKS": "Usage: LINKS\nShow website, resume, blog and public profiles.",
                         "CHAT": "Usage: CHAT <message>\nStart a conversation with the AI chatbot. Example: CHAT Tell me about Manan's skills",
                         "COMMAND": "Usage: COMMAND\nShows a list of all available commands with brief descriptions.",
                         "HELLO": "Usage: HELLO\nDisplays a greeting message.",
@@ -233,7 +235,7 @@ Host: {HOST}"""
             return response
 
         case "RESUME":
-            return "You can visit https://manan.cloud/resume or run the command 'curl https://www.manan.cloud/Manan_Gandhi_Resume.pdf > resume.pdf' to view and download my resume."
+            return "You can visit https://manan.cloud/resume or run the command 'curl -L https://manan.cloud/Manan_Gandhi_Resume.pdf > resume.pdf' to view and download my resume."
 
         case _:
             close_matches = difflib.get_close_matches(
